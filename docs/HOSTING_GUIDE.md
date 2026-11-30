@@ -4,6 +4,7 @@ This guide puts the Django Girls Community Platform online for free so your lect
 **What free hosting can and cannot do.** Free hosts apply resource limits and do not guarantee uptime, and accounts can be suspended if limits are exceeded. That is fine for a course submission and demonstration, but it is not suitable for real members' data. The plan details above come from third-party reviews; check the host's own site when you sign up, because plans change.
 
 **What I prepared for you:**
+
 - `django-girls-hosting.zip`: the website files only (no tests, docs, sample data or Git files).
 - `database_hosting.sql`: the database script for shared hosting (no `CREATE DATABASE`, because the host creates the database for you).
 - `config.local.example.php`: a template where you type the host's database details, so no password is ever stored in the code or on GitHub. The site still works on XAMPP without it.
@@ -21,6 +22,7 @@ This guide puts the Django Girls Community Platform online for free so your lect
 1. Open the account's **Control Panel** (the "Control Panel" button on the account page).
 2. Find **MySQL Databases**. Type a database name and click **Create Database**.
 3. Write down these four values exactly as shown on the page. Shared hosts add a prefix to names, so they will not look like the XAMPP ones:
+
    - MySQL **hostname** (it is *not* `localhost`; it looks like `sql123.something.com`)
    - Database **name**
    - Database **username**
