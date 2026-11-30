@@ -46,7 +46,7 @@ See `SECURITY.md`: bcrypt hashing, prepared statements, output escaping, CSRF to
 The project meets the brief: Assignment 1 evolved into a working, tested community platform with a member area and an administrator panel, using only PHP, MySQL, HTML, CSS and JavaScript.
 
 ## 14. Recommendations and future improvements
-E-mail verification and password reset; two-factor authentication for admins; a proper event calendar view; certificates for attended workshops; rich-text/markdown forum posts; automated database backups; deploy to a hosting provider with HTTPS (live link currently **pending**).
+E-mail verification and password reset; two-factor authentication for admins; a proper event calendar view; certificates for attended workshops; rich-text/markdown forum posts; automated database backups; deploy to a hosting provider with HTTPS (the system is now live at https://djangogirls-sl.great-site.net).
 
 ## 15. References
 - Django Girls (n.d.) *Django Girls*. Available at: https://djangogirls.org/

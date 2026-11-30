@@ -70,8 +70,8 @@ This guide puts the Django Girls Community Platform online for free so your lect
 | Phone-sized window | No sideways scrolling |
 Delete your test accounts afterwards, or keep them clearly labelled "test".
 
-# Step 8. Give me the live link
-Send me the live site address when it works. I will add it, with a QR code, to the report, the team guide, the presentation (PowerPoint, PDF, HTML and online deck) and the README, and I will only use a link I can see is working.
+# Step 8. Your live link
+The live site is at https://djangogirls-sl.great-site.net.
 
 # Troubleshooting
 | Problem | Fix |
