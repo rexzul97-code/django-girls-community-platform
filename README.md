@@ -44,4 +44,4 @@ tools/      create_admin.php          tests/  run_tests.py screenshots.py
 docs/       INSTALLATION USER_GUIDE DATABASE SECURITY TESTING PROJECT_REPORT DEMO_GUIDE CODE_EXPLAINED UPGRADE_NOTES PORTFOLIO_CONTENT
 ```
 ## Deployment
-Not deployed yet - **live link: pending**. GitHub repository: **pending** (add your URL). See INSTALLATION.md, "Preparing for hosting".
+Not deployed yet - **live link: pending**. GitHub repository: https://github.com/rexzul97-code/django-girls-community-platform See INSTALLATION.md, "Preparing for hosting".
