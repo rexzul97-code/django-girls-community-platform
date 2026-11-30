@@ -1,0 +1,49 @@
+/* app.css - member dashboard shell + admin panel layout */
+.shell { display: flex; flex: 1; min-height: 0; }
+.sidebar { width: 250px; background: #fff; border-right: 1px solid var(--line); padding: 18px 12px; flex: none;
+           position: sticky; top: 68px; align-self: flex-start; height: calc(100vh - 68px); overflow-y: auto; }
+.side-user { display: flex; gap: 12px; align-items: center; padding: 6px 8px 16px; border-bottom: 1px solid var(--line); margin-bottom: 10px; word-break: break-word; }
+.side-user small { display: block; color: var(--muted); }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar li a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: bold; font-size: .93rem; }
+.sidebar li a:hover { background: var(--mint-2); }
+.sidebar li a.active { background: var(--mint); color: var(--green); }
+.sidebar li a .count { margin-left: auto; }
+.side-sep { height: 1px; background: var(--line); margin: 10px 6px; }
+.content { flex: 1; min-width: 0; padding: 26px 28px 40px; max-width: 1200px; }
+.shell-backdrop { display: none; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.page-head h1 { font-size: 1.6rem; margin: 0; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+.welcome { background: linear-gradient(135deg, var(--green), #1d3a6b); color: #fff; border-radius: 16px; padding: 22px 24px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow); }
+.welcome h1 { color: #fff; margin: 0 0 4px; font-size: 1.5rem; } .welcome p { margin: 0; opacity: .92; }
+.welcome .avatar { width: 72px; height: 72px; font-size: 1.6rem; border: 3px solid rgba(255,255,255,.7); }
+.welcome .grow { flex: 1; min-width: 200px; }
+.dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.list li:last-child { border-bottom: 0; }
+.list .t { font-weight: bold; } .list .s { color: var(--muted); font-size: .85rem; }
+.notif.unread { background: var(--mint-2); border-left: 4px solid var(--green-mid); padding-left: 10px; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.quick .btn { margin-top: 0; }
+.profile-head { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 14px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; word-break: break-word; }
+.post-body { white-space: normal; word-break: break-word; }
+.comment { border-left: 3px solid var(--mint); padding: 6px 0 6px 14px; margin: 14px 0; }
+.comment .reply { margin-left: 26px; }
+.comment-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .88rem; color: var(--muted); }
+.detail-hero { height: 220px; border-radius: 14px; background: var(--mint) center/cover no-repeat; margin-bottom: 18px; }
+.admin-banner { background: #111111; color: #fff; padding: 6px 14px; border-radius: 8px; font-size: .8rem; display: inline-block; margin-bottom: 14px; }
+details.edit summary { cursor: pointer; color: var(--green-mid); font-weight: bold; }
+
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+    .menu-btn { display: inline-flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; height: auto; z-index: 60; transform: translateX(-105%); transition: transform .2s; padding-top: 70px; box-shadow: 4px 0 20px rgba(0,0,0,.2); }
+    .sidebar.open { transform: none; }
+    .shell-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 55; }
+    .content { padding: 18px 14px 30px; }
+    .kv { grid-template-columns: 1fr; }
+    nav a:not(.bell) { display: none; } nav a.bell { display: inline-flex; }
+}

@@ -1,0 +1,1214 @@
+{
+ "run_at": "2026-11-19T15:02:29",
+ "base": "http://127.0.0.1:8080",
+ "results": [
+  {
+   "id": "REG-01",
+   "desc": "Registration page loads",
+   "action": "GET signup.php",
+   "expected": "200 + form",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-02",
+   "desc": "Valid registration",
+   "action": "POST valid form",
+   "expected": "302 -> login.php; user stored",
+   "actual": "302 login.php",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-03",
+   "desc": "Password is stored hashed (bcrypt), never plaintext",
+   "action": "Read users.password_hash",
+   "expected": "starts with $2y$, != password",
+   "actual": "$2y$10$E1W...",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-04",
+   "desc": "Registration creates profile row + welcome notification",
+   "action": "Query profiles/notifications",
+   "expected": "1 profile, 1 notification",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-05",
+   "desc": "Duplicate email rejected",
+   "action": "POST same email again",
+   "expected": "Error message, no 2nd row",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-06",
+   "desc": "Invalid email rejected",
+   "action": "email=not-an-email",
+   "expected": "Error message",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-07",
+   "desc": "Empty fields rejected",
+   "action": "POST empty form",
+   "expected": "Errors shown, no user",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-08",
+   "desc": "Short password rejected",
+   "action": "password=Ab1",
+   "expected": "Error 'at least 8'",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-09",
+   "desc": "Password mismatch rejected",
+   "action": "confirm differs",
+   "expected": "Error 'do not match'",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-10",
+   "desc": "Password without a number rejected",
+   "action": "password=abcdefgh",
+   "expected": "Error about letter+number",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-11",
+   "desc": "Terms must be accepted",
+   "action": "no terms checkbox",
+   "expected": "Error message",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-12",
+   "desc": "Invalid phone rejected",
+   "action": "phone=abc<script>",
+   "expected": "Error message",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-13",
+   "desc": "Missing CSRF token rejected",
+   "action": "POST without csrf",
+   "expected": "Error, no user",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "REG-14",
+   "desc": "Name with HTML accepted but stored as text",
+   "action": "full_name=<script>",
+   "expected": "302; stored literally",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-01",
+   "desc": "Wrong password shows generic message",
+   "action": "wrong password",
+   "expected": "'Incorrect email or password.'",
+   "actual": "Incorrect email or password.",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-02",
+   "desc": "Unknown email shows the SAME message (no user enumeration)",
+   "action": "unknown email",
+   "expected": "identical message",
+   "actual": "Incorrect email or password.",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-03",
+   "desc": "Empty credentials rejected",
+   "action": "empty form",
+   "expected": "Error message",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-04",
+   "desc": "Login without CSRF token rejected",
+   "action": "no csrf",
+   "expected": "Error",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-05",
+   "desc": "Correct login redirects to dashboard",
+   "action": "valid login",
+   "expected": "302 -> dashboard.php",
+   "actual": "302 dashboard.php",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-06",
+   "desc": "Session ID is regenerated at login (fixation protection)",
+   "action": "compare cookie before/after",
+   "expected": "different ids",
+   "actual": "ilnj1u.. -> ngjttc..",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-07",
+   "desc": "Session cookie is HttpOnly + SameSite",
+   "action": "inspect Set-Cookie",
+   "expected": "HttpOnly; SameSite=Lax",
+   "actual": "PHPSESSID=1a62eic01vodc20bp7t0e2b6i1; path=/; HttpOnly; SameSite=Lax",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-08",
+   "desc": "last_login is recorded",
+   "action": "query users.last_login",
+   "expected": "not NULL",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-09",
+   "desc": "Dashboard loads for logged-in member",
+   "action": "GET dashboard.php",
+   "expected": "200 + welcome",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-10",
+   "desc": "Protected pages send no-store cache header",
+   "action": "inspect headers",
+   "expected": "Cache-Control: no-store",
+   "actual": "no-store, no-cache, must-revalidate",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-11",
+   "desc": "Logged-in user visiting login is redirected",
+   "action": "GET login.php",
+   "expected": "302 -> dashboard",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-12",
+   "desc": "Logout redirects to login",
+   "action": "GET logout.php",
+   "expected": "302 -> login.php",
+   "actual": "login.php",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-13",
+   "desc": "Dashboard inaccessible after logout",
+   "action": "GET dashboard.php",
+   "expected": "302 -> login.php",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-14",
+   "desc": "Old session cookie is dead on the server (session destroyed)",
+   "action": "replay old cookie",
+   "expected": "302 -> login.php",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-15",
+   "desc": "Every member and admin page redirects anonymous visitors to login",
+   "action": "GET 22 pages anonymously",
+   "expected": "all 302 -> login",
+   "actual": "all redirected",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-16",
+   "desc": "Login throttling after 5 failures",
+   "action": "6th wrong attempt",
+   "expected": "'Too many failed attempts'",
+   "actual": "blocked",
+   "status": "PASS"
+  },
+  {
+   "id": "AUTH-17",
+   "desc": "Throttling does not lock out correct login after window cleared",
+   "action": "valid login",
+   "expected": "302",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-01",
+   "desc": "Administrator login redirects to admin dashboard",
+   "action": "admin login",
+   "expected": "302 -> admin/index.php",
+   "actual": "admin/index.php",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-02",
+   "desc": "All admin pages render without PHP errors",
+   "action": "GET 11 admin pages as admin",
+   "expected": "200, no warnings",
+   "actual": "all 200",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-03",
+   "desc": "Admin dashboard shows database statistics",
+   "action": "inspect admin/index.php",
+   "expected": "Total members = 4",
+   "actual": "matches DB",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-01",
+   "desc": "Admin creates & publishes event",
+   "action": "POST admin/events.php",
+   "expected": "302; row in DB",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-02",
+   "desc": "Publishing a new event notifies members",
+   "action": "count notifications",
+   "expected": ">=1 'New event'",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-03",
+   "desc": "End time before start time rejected",
+   "action": "end<start",
+   "expected": "No event saved",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-04",
+   "desc": "Empty title/description rejected",
+   "action": "empty",
+   "expected": "No event saved",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-05",
+   "desc": "Member sees published events, not drafts",
+   "action": "GET events.php",
+   "expected": "Intro to Python present; Draft absent",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-06",
+   "desc": "Draft event detail is 404 for members",
+   "action": "GET draft event",
+   "expected": "404",
+   "actual": "404",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-07",
+   "desc": "Event search works",
+   "action": "q=Python",
+   "expected": "finds event",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-08",
+   "desc": "SQL injection string in event search is harmless",
+   "action": "q=' OR '1'='1",
+   "expected": "200, no results, no SQL error",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-09",
+   "desc": "Member registers for event",
+   "action": "POST register",
+   "expected": "302; registration row",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-10",
+   "desc": "Registration creates confirmation notification",
+   "action": "query notifications",
+   "expected": "'Event registration confirmed'",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-11",
+   "desc": "Duplicate registration blocked",
+   "action": "register twice",
+   "expected": "'already registered'; still 1 row",
+   "actual": "blocked",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-12",
+   "desc": "Member cancels registration",
+   "action": "POST cancel",
+   "expected": "status=cancelled",
+   "actual": "cancelled",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-13",
+   "desc": "Member can re-register after cancelling (still one row)",
+   "action": "register again",
+   "expected": "registered, 1 row",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-14",
+   "desc": "Full event rejects registration",
+   "action": "capacity 1, 2nd member",
+   "expected": "'event is full'",
+   "actual": "blocked",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-15",
+   "desc": "Registration after deadline rejected",
+   "action": "deadline passed",
+   "expected": "'registration has closed'",
+   "actual": "blocked",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-16",
+   "desc": "Registration for cancelled event rejected",
+   "action": "cancelled event",
+   "expected": "'has been cancelled'",
+   "actual": "blocked",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-17",
+   "desc": "Event registration without CSRF token does nothing",
+   "action": "POST no csrf",
+   "expected": "no row for Binta",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-18",
+   "desc": "My Events lists registrations",
+   "action": "GET my-events.php",
+   "expected": "shows event",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-19",
+   "desc": "Admin sees registered members",
+   "action": "GET attendees",
+   "expected": "Aminata listed",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-20",
+   "desc": "Admin records attendance",
+   "action": "tick attended",
+   "expected": "attended=1",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-21",
+   "desc": "Dashboard training progress reflects attendance (100%)",
+   "action": "event in the past + attended",
+   "expected": "progress 100%",
+   "actual": "100%",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-22",
+   "desc": "Admin edits event; registered members are notified",
+   "action": "edit date/venue",
+   "expected": "title changed + 'Event updated' notification",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-23",
+   "desc": "Admin unpublishes event",
+   "action": "toggle",
+   "expected": "status=draft",
+   "actual": "draft",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-24",
+   "desc": "Admin deletes event",
+   "action": "delete",
+   "expected": "row removed",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "EVT-25",
+   "desc": "Attendee CSV export",
+   "action": "export=csv",
+   "expected": "text/csv",
+   "actual": "text/csv; charset=utf-8",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-01",
+   "desc": "Member views own profile",
+   "action": "GET profile.php",
+   "expected": "200, own details",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-02",
+   "desc": "Member updates profile",
+   "action": "POST edit-profile",
+   "expected": "DB updated",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-03",
+   "desc": "Valid profile photo upload (random server-chosen filename)",
+   "action": "upload PNG",
+   "expected": "profiles/<32 hex>.png",
+   "actual": "profiles/9f6a22d70d117abcf7338953609ece77.png",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-04",
+   "desc": "Uploaded photo is served as an image",
+   "action": "GET uploads/..png",
+   "expected": "image/png",
+   "actual": "image/png",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-05",
+   "desc": "PHP file rejected as profile photo",
+   "action": "upload shell.php",
+   "expected": "'not allowed', nothing saved",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-06",
+   "desc": "PHP code disguised as .png (fake MIME) rejected",
+   "action": "shell.png with image/png header",
+   "expected": "rejected by content check",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-07",
+   "desc": "GIF header + PHP payload rejected",
+   "action": "GIF89a<?php...",
+   "expected": "rejected",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-08",
+   "desc": "Valid PNG with PHP appended is re-encoded: payload is stripped",
+   "action": "PNG + <?php appended",
+   "expected": "stored file has no '<?php'",
+   "actual": "payload removed",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-09",
+   "desc": "File over 2 MB rejected",
+   "action": "3 MB file",
+   "expected": "'too large'",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-10",
+   "desc": "Executable (.exe) rejected",
+   "action": "upload .exe",
+   "expected": "'not allowed'",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-11",
+   "desc": "Directory traversal in filename has no effect",
+   "action": "filename ../../evil.png",
+   "expected": "saved inside uploads/profiles with random name only",
+   "actual": "['c2d07afa79ce2b15d0fd6aa70e91167d.png']",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-12",
+   "desc": "Member removes photo (file deleted, DB cleared)",
+   "action": "photo_action=remove",
+   "expected": "photo NULL",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-13",
+   "desc": "Viewing another member hides email/phone",
+   "action": "GET profile.php?id=other",
+   "expected": "no email shown",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-14",
+   "desc": "Profile form cannot change role/mentor flag or another member (privilege escalation attempt)",
+   "action": "extra POST fields role=admin,user_id=other",
+   "expected": "role stays member; Binta unchanged",
+   "actual": "unchanged",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-15",
+   "desc": "Member changes password (needs current password)",
+   "action": "settings.php",
+   "expected": "new password verifies",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "PRF-16",
+   "desc": "Wrong current password rejected",
+   "action": "settings.php",
+   "expected": "error",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-01",
+   "desc": "Admin uploads a PDF resource",
+   "action": "POST pdf",
+   "expected": "row + file saved",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-02",
+   "desc": "Admin adds a text tutorial (no file)",
+   "action": "POST content",
+   "expected": "row saved",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-03",
+   "desc": "Admin adds an external link",
+   "action": "POST url",
+   "expected": "row saved",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-04",
+   "desc": "javascript: URL rejected",
+   "action": "external_url=javascript:",
+   "expected": "not saved",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-05",
+   "desc": "PHP uploaded as resource rejected (content check)",
+   "action": "evil.php labelled pdf",
+   "expected": "not saved",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-06",
+   "desc": "Resource with no file/link/text rejected",
+   "action": "empty",
+   "expected": "not saved",
+   "actual": "rejected",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-07",
+   "desc": "Member sees published resources only",
+   "action": "GET resources.php",
+   "expected": "listed; draft hidden",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-08",
+   "desc": "Resource search",
+   "action": "q=Tutorial",
+   "expected": "finds Python Tutorial",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-09",
+   "desc": "Resource category filter",
+   "action": "category=3",
+   "expected": "only that category",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-10",
+   "desc": "Member downloads published file via download.php",
+   "action": "GET download.php",
+   "expected": "200 application/pdf attachment",
+   "actual": "application/pdf",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-11",
+   "desc": "Download counter increments",
+   "action": "query downloads",
+   "expected": "1",
+   "actual": "1",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-12",
+   "desc": "Unpublished resource file not downloadable by members",
+   "action": "GET download unpublished",
+   "expected": "404",
+   "actual": "404",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-13",
+   "desc": "Unpublished resource page is 404 for members",
+   "action": "GET resource.php",
+   "expected": "404",
+   "actual": "404",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-14",
+   "desc": "Path traversal via id parameter has no effect",
+   "action": "id=../../config.php",
+   "expected": "404 (id becomes 0)",
+   "actual": "404",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-15",
+   "desc": "Text tutorial is readable on the page",
+   "action": "GET resource.php",
+   "expected": "content shown",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-16",
+   "desc": "Admin unpublishes resource",
+   "action": "toggle",
+   "expected": "is_published=0",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "RES-17",
+   "desc": "Admin adds a category",
+   "action": "cat_add",
+   "expected": "row exists",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-01",
+   "desc": "Member creates a discussion",
+   "action": "POST community.php",
+   "expected": "302 -> discussion",
+   "actual": "/discussion.php?id=1",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-02",
+   "desc": "Stored XSS is escaped on output",
+   "action": "title/body contain <script>",
+   "expected": "&lt;script&gt; in HTML, no live tag",
+   "actual": "escaped",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-03",
+   "desc": "Too-short discussion rejected",
+   "action": "short title/body",
+   "expected": "errors",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-04",
+   "desc": "Member comments on a discussion",
+   "action": "POST comment",
+   "expected": "row saved",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-05",
+   "desc": "Member replies to a comment",
+   "action": "parent_id set",
+   "expected": "reply row with parent",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-06",
+   "desc": "Comment/reply notify the other member",
+   "action": "query notifications",
+   "expected": "Binta notified of reply",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-07",
+   "desc": "Member cannot edit ANOTHER member's post (ownership)",
+   "action": "Binta edits Aminata's post",
+   "expected": "unchanged",
+   "actual": "unchanged",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-08",
+   "desc": "Member cannot delete ANOTHER member's post",
+   "action": "Binta deletes Aminata's post",
+   "expected": "still exists",
+   "actual": "exists",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-09",
+   "desc": "Member cannot edit/delete another member's comment",
+   "action": "Binta vs Aminata's comment",
+   "expected": "unchanged",
+   "actual": "unchanged",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-10",
+   "desc": "Author edits own post",
+   "action": "edit_post",
+   "expected": "title updated",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-11",
+   "desc": "Member reports a post",
+   "action": "report",
+   "expected": "report row open",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-12",
+   "desc": "Duplicate report prevented",
+   "action": "report twice",
+   "expected": "still 1 report",
+   "actual": "1",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-13",
+   "desc": "Discussion search",
+   "action": "q=Help",
+   "expected": "finds post",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-14",
+   "desc": "SQL injection in forum search harmless",
+   "action": "q='; DROP TABLE users; --",
+   "expected": "200 and users table intact",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-15",
+   "desc": "Admin sees reported content",
+   "action": "GET admin/community.php",
+   "expected": "report visible",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-16",
+   "desc": "Admin removes discussion; hidden from members; report resolved",
+   "action": "remove",
+   "expected": "status removed, member 404",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "COM-17",
+   "desc": "Admin restores content",
+   "action": "restore",
+   "expected": "status visible",
+   "actual": "visible",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-01",
+   "desc": "Admin designates a mentor",
+   "action": "set_mentor",
+   "expected": "is_mentor=1",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-02",
+   "desc": "Member sees available mentors",
+   "action": "GET mentorship.php",
+   "expected": "Binta listed",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-03",
+   "desc": "Member requests mentorship",
+   "action": "request",
+   "expected": "pending row",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-04",
+   "desc": "Duplicate open request blocked",
+   "action": "request again",
+   "expected": "still 1 row",
+   "actual": "1",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-05",
+   "desc": "A non-mentor cannot accept someone else's request",
+   "action": "Cara accepts request",
+   "expected": "still pending",
+   "actual": "pending",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-06",
+   "desc": "Mentor sees incoming request",
+   "action": "GET as mentor",
+   "expected": "topic shown",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-07",
+   "desc": "Mentor accepts request; mentee notified",
+   "action": "accept",
+   "expected": "accepted + notification",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-08",
+   "desc": "Mentor marks mentorship completed",
+   "action": "complete",
+   "expected": "completed",
+   "actual": "completed",
+   "status": "PASS"
+  },
+  {
+   "id": "MEN-09",
+   "desc": "Admin can manage mentorship status",
+   "action": "set_status",
+   "expected": "cancelled",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "ANN-01",
+   "desc": "Admin publishes announcement",
+   "action": "POST",
+   "expected": "row published",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "ANN-02",
+   "desc": "Announcement appears on member dashboard",
+   "action": "GET dashboard",
+   "expected": "'Welcome Day' present",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "ANN-03",
+   "desc": "Mentor-only announcement hidden from non-mentors, visible to mentors",
+   "action": "dashboard as member vs mentor",
+   "expected": "member no, mentor yes",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "NOT-01",
+   "desc": "Notification list with unread count",
+   "action": "GET notifications.php",
+   "expected": "N unread > 0",
+   "actual": "19 unread",
+   "status": "PASS"
+  },
+  {
+   "id": "NOT-02",
+   "desc": "Mark one notification as read",
+   "action": "POST read",
+   "expected": "is_read=1",
+   "actual": "1",
+   "status": "PASS"
+  },
+  {
+   "id": "NOT-03",
+   "desc": "Member cannot mark ANOTHER member's notification",
+   "action": "POST id of Binta's notification",
+   "expected": "still unread",
+   "actual": "0",
+   "status": "PASS"
+  },
+  {
+   "id": "NOT-04",
+   "desc": "Mark all as read",
+   "action": "read_all",
+   "expected": "0 unread for member",
+   "actual": "0",
+   "status": "PASS"
+  },
+  {
+   "id": "NOT-05",
+   "desc": "Mark all did not touch other members",
+   "action": "Binta unread",
+   "expected": ">0",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "DASH-01",
+   "desc": "Dashboard statistics come from the database",
+   "action": "compare tiles with SQL",
+   "expected": "events/resources/discussions match DB",
+   "actual": "matches",
+   "status": "PASS"
+  },
+  {
+   "id": "DASH-02",
+   "desc": "Personalised recommendations use profile interests",
+   "action": "interests: python",
+   "expected": "Python workshop / tutorial suggested",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-01",
+   "desc": "Member gets 403 on every admin page",
+   "action": "GET 8 admin pages as member",
+   "expected": "all 403",
+   "actual": "all 403",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-02",
+   "desc": "403 page reveals no admin data",
+   "action": "inspect body",
+   "expected": "no 'Total members'",
+   "actual": "403",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-03",
+   "desc": "Member cannot promote themselves via admin endpoint",
+   "action": "POST set_role as member",
+   "expected": "403; role unchanged",
+   "actual": "403",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-04",
+   "desc": "Member cannot delete events via admin endpoint",
+   "action": "POST delete as member",
+   "expected": "403; event exists",
+   "actual": "403",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-05",
+   "desc": "Admin action without CSRF token rejected",
+   "action": "POST no csrf",
+   "expected": "role unchanged",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-06",
+   "desc": "Admin cannot demote or suspend themselves (no lock-out)",
+   "action": "self set_role/set_status",
+   "expected": "unchanged",
+   "actual": "unchanged",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-07",
+   "desc": "SQL injection in login email fails",
+   "action": "email=' OR '1'='1' --",
+   "expected": "Incorrect email or password",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-08",
+   "desc": "SQL injection in admin search harmless",
+   "action": "q=' OR 1=1 --",
+   "expected": "200, no SQL error",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-09",
+   "desc": "XSS in member name is escaped on dashboard/pages",
+   "action": "login as <script> user",
+   "expected": "no live <script>alert",
+   "actual": "escaped",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-10",
+   "desc": "Password hashes never appear in any page",
+   "action": "grep for $2y$",
+   "expected": "none",
+   "actual": "none found",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-11",
+   "desc": "Suspended member is kicked out on next request",
+   "action": "admin suspends Binta; Binta reloads",
+   "expected": "302 (logout)",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-12",
+   "desc": "Suspended member cannot log in",
+   "action": "login while suspended",
+   "expected": "error 'suspended'",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-13",
+   "desc": "Admin reactivates member who can log in again",
+   "action": "set active",
+   "expected": "login ok",
+   "actual": "ok",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-14",
+   "desc": "Non-numeric id handled gracefully",
+   "action": "id=abc",
+   "expected": "404, no PHP error",
+   "actual": "404",
+   "status": "PASS"
+  },
+  {
+   "id": "SEC-15",
+   "desc": "Notification 'go' only works for the owner",
+   "action": "go=<other's id>",
+   "expected": "redirect to list; other still unread",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-04",
+   "desc": "Member list CSV export (formula-injection safe)",
+   "action": "export=csv",
+   "expected": "text/csv",
+   "actual": "text/csv; charset=utf-8",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-05",
+   "desc": "Admin member search + filter",
+   "action": "q=Aminata",
+   "expected": "only Aminata's row listed",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-06",
+   "desc": "Admin deactivates member",
+   "action": "inactive",
+   "expected": "status inactive",
+   "actual": "302",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-07",
+   "desc": "Reports page renders with live data",
+   "action": "GET reports",
+   "expected": "200, shows event + attendance",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-08",
+   "desc": "Event participation CSV export",
+   "action": "export=events",
+   "expected": "text/csv",
+   "actual": "text/csv; charset=utf-8",
+   "status": "PASS"
+  },
+  {
+   "id": "ADM-09",
+   "desc": "setup-admin.php is disabled once an admin exists",
+   "action": "GET setup-admin.php",
+   "expected": "'already exists'",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "PUB-01",
+   "desc": "Public homepage shows live data & logo",
+   "action": "GET index.php",
+   "expected": "200, logo + events",
+   "actual": "200",
+   "status": "PASS"
+  },
+  {
+   "id": "PUB-02",
+   "desc": "Stylesheet served",
+   "action": "GET style.css",
+   "expected": "200",
+   "actual": "200",
+   "status": "PASS"
+  }
+ ]
+}

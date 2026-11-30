@@ -1,0 +1,15 @@
+# local / sensitive
+.env
+config.local.php
+*.log
+.DS_Store
+__MACOSX/
+# user uploads (keep folder structure only)
+uploads/profiles/*
+uploads/events/*
+uploads/thumbs/*
+uploads/resources/*
+!uploads/**/index.html
+!uploads/.htaccess
+!uploads/resources/.htaccess
+

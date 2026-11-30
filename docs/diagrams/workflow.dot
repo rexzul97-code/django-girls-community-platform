@@ -1,0 +1,14 @@
+digraph W {
+  graph [rankdir=LR, fontname="DejaVu Sans", pad=0.3, nodesep=0.3, ranksep=0.45, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#e6f2ec", color="#0c4b33"];
+  edge [color="#0c4b33", fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_a { label="Workflow 1: Event participation"; fontname="DejaVu Sans"; style=rounded; color="#1c7a54";
+    a1 [label="Admin creates\n& publishes event"]; a2 [label="Members notified"]; a3 [label="Member registers\n(checks: open, not full,\nnot duplicate)"]; a4 [label="Confirmation\nnotification"]; a5 [label="Admin records\nattendance"]; a6 [label="Dashboard progress\n& reports update"];
+    a1 -> a2 -> a3 -> a4 -> a5 -> a6; }
+  subgraph cluster_b { label="Workflow 2: Mentorship"; fontname="DejaVu Sans"; style=rounded; color="#1c7a54";
+    b1 [label="Admin designates\nmentor"]; b2 [label="Member sends\nrequest"]; b3 [label="Mentor accepts\nor declines"]; b4 [label="Mentee notified"]; b5 [label="Marked\ncompleted"];
+    b1 -> b2 -> b3 -> b4 -> b5; }
+  subgraph cluster_c { label="Workflow 3: Forum moderation"; fontname="DejaVu Sans"; style=rounded; color="#1c7a54";
+    c1 [label="Member posts"]; c2 [label="Another member\nreports it"]; c3 [label="Admin reviews\nreport"]; c4 [label="Remove / dismiss /\nsuspend author"]; c5 [label="Author notified"];
+    c1 -> c2 -> c3 -> c4 -> c5; }
+}

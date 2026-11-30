@@ -1,0 +1,17 @@
+digraph A {
+  graph [rankdir=TB, fontname="DejaVu Sans", pad=0.3, nodesep=0.4, ranksep=0.55, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#e6f2ec", color="#0c4b33"];
+  edge [color="#0c4b33", fontname="DejaVu Sans", fontsize=9];
+  browser [label="Browser (HTML5 + CSS3 + JavaScript)\nVisitor / Member / Administrator", fillcolor="#ffffff"];
+  subgraph cluster_server { label="Apache + PHP 8 (XAMPP) - procedural PHP"; fontname="DejaVu Sans"; color="#1c7a54"; style="rounded";
+    pages [label="Public pages\nindex, signup, login, logout"];
+    member [label="Member pages\ndashboard, profile, events, resources,\ncommunity, mentorship, notifications"];
+    admin [label="Admin pages  /admin\nusers, events, resources, announcements,\nmoderation, mentorship, reports"];
+    inc [label="Shared includes\nconfig.php (PDO, session, CSRF, e())\nincludes/functions.php (auth guards, uploads,\nnotifications, validation)\nheader.php / footer.php", fillcolor="#fff3d6", color="#8a5a00"];
+    files [label="uploads/\nprofiles, events, thumbs (images)\nresources (only via download.php)", shape=folder, fillcolor="#f4f6f9"];
+  }
+  db [label="MySQL / MariaDB\nauth_system  (15 tables, foreign keys)", shape=cylinder, fillcolor="#e5eefb", color="#1d4f8f"];
+  browser -> pages [label="HTTP"]; browser -> member; browser -> admin;
+  pages -> inc; member -> inc; admin -> inc;
+  inc -> db [label="PDO prepared statements"]; inc -> files [label="validated uploads"];
+}
