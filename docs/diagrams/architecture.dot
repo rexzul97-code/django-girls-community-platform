@@ -1,9 +1,9 @@
 digraph A {
   graph [rankdir=TB, fontname="DejaVu Sans", pad=0.3, nodesep=0.4, ranksep=0.55, bgcolor="white"];
-  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#e6f2ec", color="#0c4b33"];
-  edge [color="#0c4b33", fontname="DejaVu Sans", fontsize=9];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#e4e9f2", color="#0b1f3a"];
+  edge [color="#0b1f3a", fontname="DejaVu Sans", fontsize=9];
   browser [label="Browser (HTML5 + CSS3 + JavaScript)\nVisitor / Member / Administrator", fillcolor="#ffffff"];
-  subgraph cluster_server { label="Apache + PHP 8 (XAMPP) - procedural PHP"; fontname="DejaVu Sans"; color="#1c7a54"; style="rounded";
+  subgraph cluster_server { label="Apache + PHP 8 (XAMPP) - procedural PHP"; fontname="DejaVu Sans"; color="#1d3a6b"; style="rounded";
     pages [label="Public pages\nindex, signup, login, logout"];
     member [label="Member pages\ndashboard, profile, events, resources,\ncommunity, mentorship, notifications"];
     admin [label="Admin pages  /admin\nusers, events, resources, announcements,\nmoderation, mentorship, reports"];

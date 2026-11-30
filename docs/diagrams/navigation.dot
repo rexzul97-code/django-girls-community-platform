@@ -1,9 +1,9 @@
 digraph N {
   graph [rankdir=LR, fontname="DejaVu Sans", pad=0.3, nodesep=0.25, ranksep=0.7, bgcolor="white"];
-  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#e6f2ec", color="#0c4b33"];
-  edge [color="#0c4b33"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#e4e9f2", color="#0b1f3a"];
+  edge [color="#0b1f3a"];
   home [label="Home\nindex.php", fillcolor="#ffffff"]; signup [label="Sign Up"]; login [label="Login"];
-  dash [label="Member Dashboard", fillcolor="#1c7a54", fontcolor="white"];
+  dash [label="Member Dashboard", fillcolor="#1d3a6b", fontcolor="white"];
   home -> signup -> login -> dash; home -> login;
   dash -> profile [label=" "]; profile -> editp [label=" "]; editp [label="Edit profile\n+ photo"];
   dash -> events; events -> evd [label=" "]; evd [label="Event details\nRegister / Cancel"]; dash -> myev; myev [label="My events"];
@@ -11,7 +11,7 @@ digraph N {
   dash -> com; com [label="Community"]; com -> disc; disc [label="Discussion\ncomment / reply / report"];
   dash -> ment; ment [label="Mentorship"]; dash -> notif; notif [label="Notifications"]; dash -> set; set [label="Settings"];
   dash -> logout; logout [label="Logout", fillcolor="#fde8e8", color="#a12020"];
-  admin [label="Admin Dashboard", fillcolor="#0c4b33", fontcolor="white"]; login -> admin [label="role = admin"];
+  admin [label="Admin Dashboard", fillcolor="#0b1f3a", fontcolor="white"]; login -> admin [label="role = admin"];
   admin -> au [label=" "]; au [label="Members"]; admin -> ae; ae [label="Events\n+ attendance"]; admin -> ar; ar [label="Resources"]; admin -> an; an [label="Announcements"];
   admin -> am; am [label="Moderation"]; admin -> amen; amen [label="Mentorship"]; admin -> arep; arep [label="Reports"];
 }

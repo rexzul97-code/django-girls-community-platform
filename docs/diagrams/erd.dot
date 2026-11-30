@@ -1,36 +1,36 @@
 digraph ERD {
   graph [rankdir=LR, fontname="DejaVu Sans", bgcolor="white", nodesep=0.35, ranksep=1.0, pad=0.3, splines=true];
   node  [shape=plain, fontname="DejaVu Sans", fontsize=10];
-  edge  [fontname="DejaVu Sans", fontsize=9, color="#0c4b33", arrowsize=0.7];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#0b1f3a", arrowsize=0.7];
 
-  users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33">
-    <TR><TD BGCOLOR="#0c4b33"><FONT COLOR="white"><B>users</B>  (Assignment 1 table, extended)</FONT></TD></TR>
+  users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a">
+    <TR><TD BGCOLOR="#0b1f3a"><FONT COLOR="white"><B>users</B>  (Assignment 1 table, extended)</FONT></TD></TR>
     <TR><TD ALIGN="LEFT" PORT="id"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">full_name</TD></TR><TR><TD ALIGN="LEFT">email (UNIQUE)</TD></TR>
     <TR><TD ALIGN="LEFT">password_hash</TD></TR><TR><TD ALIGN="LEFT">created_at, last_login</TD></TR>
-    <TR><TD ALIGN="LEFT" BGCOLOR="#e6f2ec">+ phone</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#e6f2ec">+ role (member|admin)</TD></TR>
-    <TR><TD ALIGN="LEFT" BGCOLOR="#e6f2ec">+ status (active|suspended|inactive)</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#e6f2ec">+ is_mentor</TD></TR></TABLE>>];
-  profiles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>profiles</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#e4e9f2">+ phone</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#e4e9f2">+ role (member|admin)</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#e4e9f2">+ status (active|suspended|inactive)</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#e4e9f2">+ is_mentor</TD></TR></TABLE>>];
+  profiles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>profiles</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK, FK</B> user_id</TD></TR><TR><TD ALIGN="LEFT">photo, bio, interests</TD></TR><TR><TD ALIGN="LEFT">skills, location</TD></TR></TABLE>>];
-  events [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>events</B></FONT></TD></TR>
+  events [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>events</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">title, description, image</TD></TR><TR><TD ALIGN="LEFT">event_date, start_time, end_time</TD></TR>
     <TR><TD ALIGN="LEFT">venue, category</TD></TR><TR><TD ALIGN="LEFT">registration_deadline, capacity</TD></TR><TR><TD ALIGN="LEFT">status (draft|published|cancelled)</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> created_by</TD></TR></TABLE>>];
-  event_registrations [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>event_registrations</B></FONT></TD></TR>
+  event_registrations [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>event_registrations</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> event_id  } UNIQUE</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id    } pair</TD></TR><TR><TD ALIGN="LEFT">status, attended, registered_at</TD></TR></TABLE>>];
-  resource_categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>resource_categories</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name (UNIQUE), description</TD></TR></TABLE>>];
-  resources [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>resources</B></FONT></TD></TR>
+  resource_categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>resource_categories</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name (UNIQUE), description</TD></TR></TABLE>>];
+  resources [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>resources</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">title, description, content</TD></TR><TR><TD ALIGN="LEFT">type, file_path, external_url</TD></TR><TR><TD ALIGN="LEFT">thumbnail, is_published</TD></TR><TR><TD ALIGN="LEFT">views, downloads</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> category_id, uploaded_by</TD></TR></TABLE>>];
-  discussion_categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>discussion_categories</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name (UNIQUE), description</TD></TR></TABLE>>];
-  discussions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>discussions</B></FONT></TD></TR>
+  discussion_categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>discussion_categories</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name (UNIQUE), description</TD></TR></TABLE>>];
+  discussions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>discussions</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> category_id, user_id</TD></TR><TR><TD ALIGN="LEFT">title, body</TD></TR><TR><TD ALIGN="LEFT">status (visible|removed)</TD></TR></TABLE>>];
-  discussion_comments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>discussion_comments</B></FONT></TD></TR>
+  discussion_comments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>discussion_comments</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> discussion_id, user_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> parent_id (self, replies)</TD></TR><TR><TD ALIGN="LEFT">body, status</TD></TR></TABLE>>];
-  content_reports [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>content_reports</B></FONT></TD></TR>
+  content_reports [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>content_reports</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> reporter_id</TD></TR><TR><TD ALIGN="LEFT">target_type, target_id, reason, status</TD></TR></TABLE>>];
-  mentorship_requests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>mentorship_requests</B></FONT></TD></TR>
+  mentorship_requests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>mentorship_requests</B></FONT></TD></TR>
     <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> mentee_id, mentor_id</TD></TR><TR><TD ALIGN="LEFT">topic, message, response_note</TD></TR><TR><TD ALIGN="LEFT">status (pending|accepted|declined|</TD></TR><TR><TD ALIGN="LEFT">completed|cancelled)</TD></TR></TABLE>>];
-  notifications [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>notifications</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR><TR><TD ALIGN="LEFT">title, body, link, is_read</TD></TR></TABLE>>];
-  announcements [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>announcements</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">title, body, audience</TD></TR><TR><TD ALIGN="LEFT">is_published, <B>FK</B> created_by</TD></TR></TABLE>>];
-  activity_logs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0c4b33"><TR><TD BGCOLOR="#1c7a54"><FONT COLOR="white"><B>activity_logs</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id (nullable)</TD></TR><TR><TD ALIGN="LEFT">action, details, ip_address</TD></TR></TABLE>>];
+  notifications [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>notifications</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR><TR><TD ALIGN="LEFT">title, body, link, is_read</TD></TR></TABLE>>];
+  announcements [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>announcements</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">title, body, audience</TD></TR><TR><TD ALIGN="LEFT">is_published, <B>FK</B> created_by</TD></TR></TABLE>>];
+  activity_logs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#0b1f3a"><TR><TD BGCOLOR="#1d3a6b"><FONT COLOR="white"><B>activity_logs</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id (nullable)</TD></TR><TR><TD ALIGN="LEFT">action, details, ip_address</TD></TR></TABLE>>];
   login_attempts [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#888888"><TR><TD BGCOLOR="#888888"><FONT COLOR="white"><B>login_attempts</B></FONT></TD></TR><TR><TD ALIGN="LEFT">email, ip_address, attempted_at</TD></TR><TR><TD ALIGN="LEFT"><I>(no FK: also records unknown emails)</I></TD></TR></TABLE>>];
 
   users -> profiles [label="1 : 1", dir=none];
