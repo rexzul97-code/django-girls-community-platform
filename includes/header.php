@@ -56,6 +56,7 @@ $adminNav = [
     </div>
     <nav aria-label="Main">
         <a href="<?= e(url('index.php')) ?>">Home</a>
+        <a href="<?= e(url('team.php')) ?>">Team</a>
         <?php if ($me): ?>
             <?php if ($me['role'] === 'admin'): ?><a href="<?= e(url('admin/index.php')) ?>">Admin</a><?php endif; ?>
             <a href="<?= e(url('dashboard.php')) ?>">Dashboard</a>
