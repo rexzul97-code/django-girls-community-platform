@@ -6,11 +6,16 @@
 // New in the Final Project are marked with "NEW".
 // ============================================================================
 
+// ---------- NEW: optional local override (used when hosting online) ----------
+// On a web host, copy config.local.example.php to config.local.php and put the host's
+// database details there. config.local.php is ignored by Git, so no password is committed.
+if (is_file(__DIR__ . '/config.local.php')) { require __DIR__ . '/config.local.php'; }
+
 // ---------- Database settings (XAMPP defaults) ----------
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'auth_system');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+if (!defined('DB_NAME')) define('DB_NAME', 'auth_system');
+if (!defined('DB_USER')) define('DB_USER', 'root');
+if (!defined('DB_PASS')) define('DB_PASS', '');
 
 // ---------- Footer details: EDIT THESE ----------
 define('STUDENT_FIRST', 'Joshua Osangie');
@@ -22,7 +27,7 @@ define('COPYRIGHT_YEAR', '2026');
 
 // ---------- NEW: organisation + application settings ----------
 define('ORG_NAME', 'Django Girls');
-define('APP_ENV', 'development');            // change to 'production' when hosting
+if (!defined('APP_ENV')) define('APP_ENV', 'development');   // config.local.php sets 'production' when hosting
 define('MAX_IMAGE_BYTES',    2 * 1024 * 1024);   // 2 MB for photos / event images
 define('MAX_RESOURCE_BYTES', 10 * 1024 * 1024);  // 10 MB for learning materials
 define('LOGIN_MAX_ATTEMPTS', 5);             // failed logins allowed ...
